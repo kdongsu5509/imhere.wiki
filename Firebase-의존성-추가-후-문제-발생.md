@@ -3,7 +3,19 @@
 ### 원인
 
 - 테스트 환경에서 사용할 별도의 `FirebaseApp` 를 선언
+    - 별도의 FirebaseApp를 선언하지 않으면 이것에서도 또 문제가 발생 ㅠㅠ
 - 이후 이것이 `@SpringBootTest` 에 의해 로딩된 production 코드와 충돌 발생
+
+```kotlin
+@TestConfiguration
+class TestFirebaseConfig {
+    @Bean
+    @Primary
+    fun firebaseApp(): FirebaseApp {
+        return Mockito.mock(FirebaseApp::class.java)
+    }
+}
+```
 
 ### 해결
 
